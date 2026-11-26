@@ -1,5 +1,5 @@
 ---
-name: teambition
+name: teambition-exporter
 description: >
   Teambition 私有化部署项目管理 MCP 工具。支持登录认证、查询项目列表、
   查询/创建/编辑/删除任务。触发条件：用户提到 teambition、任务管理、项目管理、
@@ -29,17 +29,14 @@ cp .env.example .env
 # 3. 启动 MCP Server
 python scripts/teambition_mcp_server.py
 
-# 4. 发布前检查（建议最少每日一次）
-python scripts/run_daily_pre_release_checks.py
 ```
 
 ## 发布前文档一致性检查清单
 
 - [ ] `SKILL.md` 的参数表与代码签名一致（重点：`project_id`、`issue_phenomenon`、`possible_reason`、`verification_items`、`dev_days`、`warnings`）
-- [ ] `Teambition_Skill使用指南.md` 的示例调用与参数说明一致（含 `update_task/delete_task/add_involvers` 的 `project_id`）
-- [ ] `Teambition_Skill设计方案.md` 的工具设计与当前实现一致（含 `create_task` 模板参数、`dev_days` 默认与 `warnings` 语义）
-- [ ] `teambition接口文档.md` 已包含 MCP 约束说明（项目必填 + `create_task` 语义约定）
-- [ ] 已执行发布前检查命令：`python scripts/run_daily_pre_release_checks.py`
+- [ ] [使用指南](references/Teambition_Skill使用指南.md) 的示例调用与参数说明一致（含 `update_task/delete_task/add_involvers` 的 `project_id`）
+- [ ] [设计方案](references/Teambition_Skill设计方案.md) 的工具设计与当前实现一致（含 `create_task` 模板参数、`dev_days` 默认与 `warnings` 语义）
+- [ ] [接口文档](references/teambition接口文档.md) 已包含 MCP 约束说明（项目必填 + `create_task` 语义约定）
 
 ## 必要参数引导
 
@@ -60,10 +57,7 @@ python scripts/run_daily_pre_release_checks.py
 
 > **默认规则**：
 > - 未指定任务所属项目时，不执行任何任务操作，并返回提示要求先提供项目信息（强制）。
-> - 未指定提出人时，按项目自动回填：
->   - 奥飞财经系统（WUFN）：默认提出人=古妙霞
->   - 奥飞业务中台系统（WDIS）：默认提出人=陈靖文
->   - 支持通过 `TB_DEFAULT_PROPOSER_BY_PROJECT_JSON` 使用数组配置（按 `project_name`），运行时自动解析 `project_id` / `member_id` / `user_id` / `proposer_custom_field_id`。
+> - 未指定提出人时，优先使用 `TB_DEFAULT_PROPOSER_BY_PROJECT_JSON` 的项目配置；未配置时使用代码中的项目兜底规则。支持按 `project_name` 配置，运行时解析相关 ID。
 > - 参与者默认与提出人保持一致（未传 `involver_ids` 时自动添加默认提出人）。
 > - 任务备注会自动补齐最少结构：`问题现象`、`可能原因`、`需要验证`。
 > - 未指定开发人天时，默认回填为 `1`（项目存在“开发人天”字段时自动写入）。
@@ -141,9 +135,19 @@ python scripts/run_daily_pre_release_checks.py
 2. create_task(project_id="65efbd2d7ad8b6f61a7516a1", content="修复授信审批流程异常")
 ```
 
+### 批量创建需求和子任务
+
+当用户指定项目名称、需求分类并要求创建需求及其任务时，使用 [导入模板](references/Teambition需求及其任务导入模板.md) 的表格结构和 [通用批量创建脚本](scripts/create_requirements_from_markdown.py)。缺少项目、分类或实际需求内容时先补齐；模板是格式示例，不应在用户未指定时将示例内容当成待创建需求。
+
+每一行可指定项目名称、需求分类和迭代名称，并创建一项需求；“需求任务”列的每一项创建为其子任务，“需求验收”写入需求备注；可在“产品经理”和“提出人”列逐行指定人员。行内项目、分类和迭代优先于提示词中指定的全局值。去掉需求和任务开头的编号，不改变正文。例如，模板第一行对应“开放平台接入项目初始化”和四个不含 `0.1` 等编号的子任务。用户只指定某一行时，仅处理该行。
+
+先按 [操作说明](references/通用批量需求创建.md) 使用项目名称、分类名称和待导入文档离线预览。用户已明确要求创建时可执行 `--apply`；脚本会在写入前按项目内数据解析并核验项目、分类和场景。无法唯一确认时停止，不猜测 ID，也不改用其他项目或分类。
+
+人员取值依次使用表格对应行、提示词中明确指定的值（通过 `--proposer` 或 `--product-manager` 传入）、显式项目配置、项目默认规则。默认规则或字段选项无法解析时停止并提示补充，不得猜测。批量脚本不会自动添加默认参与者。
+
 ## API 详细文档
 
-如需了解 Teambition API 请求/响应格式详情，参见 [teambition接口文档.md](teambition接口文档.md)。
+如需了解 Teambition API 请求/响应格式详情，参见 [teambition接口文档.md](references/teambition接口文档.md)。
 
 ## 环境变量
 

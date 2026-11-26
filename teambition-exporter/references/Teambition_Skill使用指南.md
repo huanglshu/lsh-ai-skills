@@ -45,7 +45,7 @@ pip install httpx "mcp[cli]"
 
 ### 2.3 配置凭据
 
-在 `/Users/caizhijian/ai/teambition` 目录下创建 `.env` 文件：
+在 `<技能目录绝对路径>` 目录下创建 `.env` 文件：
 
 ```
 TB_EMAIL=你的邮箱@163.com
@@ -89,7 +89,7 @@ TB_VERIFY_SSL=false
     "servers": {
       "teambition": {
         "command": "python",
-        "args": ["/Users/caizhijian/ai/teambition/scripts/teambition_mcp_server.py"],
+        "args": ["<技能目录绝对路径>/scripts/teambition_mcp_server.py"],
         "type": "stdio"
       }
     }
@@ -106,7 +106,7 @@ TB_VERIFY_SSL=false
   "mcpServers": {
     "teambition": {
       "command": "python",
-      "args": ["/Users/caizhijian/ai/teambition/scripts/teambition_mcp_server.py"]
+      "args": ["<技能目录绝对路径>/scripts/teambition_mcp_server.py"]
     }
   }
 }
@@ -615,16 +615,6 @@ https://i2m.gdalpha.com:4431/project/<项目ID>/works/task/<任务ID>
 
 ---
 
-## 14. 发布前检查（建议每日）
+## 14. 发布前检查
 
-执行以下命令，可快速验证关键回归规则（项目必填、备注模板、默认开发人天等）：
-
-```bash
-python scripts/run_daily_pre_release_checks.py
-```
-
-Windows 可使用：
-
-```bat
-scripts\run_daily_pre_release_checks.bat
-```
+原有回归测试脚本已移除，发布前需另行验证关键业务规则。

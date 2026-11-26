@@ -20,7 +20,7 @@
   `brand/`、`banner-design/`、`slides/`
 - 文档与转换：`convert-to-pdf/`、`markdown-converter/`
 - OA 集成：`oa-data-dictionary-query/`、`weaver-oa-form-js-sdk/`
-- 工作管理与浏览器自动化：`teambition/`、`playwright/`
+- 工作管理与浏览器自动化：`teambition-exporter/`、`playwright/`
 
 多数技能采用以下可选资源结构：
 
@@ -108,20 +108,13 @@ python -m pytest ui-styling/scripts/tests
 # 无需第三方测试依赖的标准库测试
 python code-review-skill/scripts/test_pr_analyzer.py
 
-# 离线 Teambition 解析回归测试
-python teambition/scripts/test_parse_interface_subtasks.py
-
 # 修改后脚本的语法检查
 python -m py_compile path/to/changed_script.py
 node --check path/to/changed_script.cjs
 
-# Teambition 非变更型发布前一致性检查
-python teambition/scripts/run_daily_pre_release_checks.py
 ```
 
-不要运行所有匹配 `teambition/scripts/test_*.py` 的文件。其中多个是实时冒烟
-或集成脚本，部分会变更远程任务，部分包含凭据或特定环境路径。仅在满足以下
-条件时运行远程检查：
+仅在满足以下条件时运行远程检查：
 
 - 用户明确要求，或同意将其作为所需验证；
 - 目标环境和项目明确无歧义；
@@ -143,7 +136,7 @@ python teambition/scripts/run_daily_pre_release_checks.py
 不得打印、复制、持久化或提交凭据、令牌、Cookie、密码、私钥或本地 `.env`
 值。不要在示例、测试、日志、差异或代理摘要中包含真实密钥值。
 
-当前仓库在 `teambition/` 下包含敏感本地配置。即使 `teambition/.env` 和包含
+当前仓库在 `teambition-exporter/` 下包含敏感本地配置。即使 `teambition-exporter/.env` 和包含
 凭据的测试脚本已被 Git 跟踪，也应将其视为敏感内容。除非用户明确要求配置
 凭据并授权该范围，否则不要检查其中的值。修改相关代码时，应将硬编码凭据
 替换为环境变量，并使用脱敏示例。

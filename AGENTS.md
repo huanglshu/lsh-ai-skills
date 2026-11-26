@@ -19,7 +19,7 @@ requires a shared change.
   `brand/`, `banner-design/`, `slides/`
 - Documents and conversion: `convert-to-pdf/`, `markdown-converter/`
 - OA integrations: `oa-data-dictionary-query/`, `weaver-oa-form-js-sdk/`
-- Work management and browser automation: `teambition/`, `playwright/`
+- Work management and browser automation: `teambition-exporter/`, `playwright/`
 
 Most skills use the following optional resource layout:
 
@@ -117,20 +117,13 @@ python -m pytest ui-styling/scripts/tests
 # Standard-library test, no third-party test dependency
 python code-review-skill/scripts/test_pr_analyzer.py
 
-# Offline Teambition parser regression
-python teambition/scripts/test_parse_interface_subtasks.py
-
 # Syntax checks for changed scripts
 python -m py_compile path/to/changed_script.py
 node --check path/to/changed_script.cjs
 
-# Teambition's non-mutating pre-release consistency check
-python teambition/scripts/run_daily_pre_release_checks.py
 ```
 
-Do not run every file matching `teambition/scripts/test_*.py`. Several are live
-smoke or integration scripts, some mutate remote tasks, and several contain
-credentials or environment-specific paths. Run a remote check only when:
+Run a remote check only when:
 
 - the user explicitly asks for it or accepts it as the needed verification;
 - the target environment and project are unambiguous;
@@ -156,8 +149,8 @@ Never print, copy, persist, or commit credentials, tokens, cookies, passwords,
 private keys, or local `.env` values. Do not include real secret values in
 examples, tests, logs, diffs, or agent summaries.
 
-The current repository has sensitive local configuration under `teambition/`.
-Treat `teambition/.env` and any credential-bearing test scripts as sensitive
+The current repository has sensitive local configuration under `teambition-exporter/`.
+Treat `teambition-exporter/.env` and any credential-bearing test scripts as sensitive
 even when they are tracked by Git. Do not inspect their values unless the user
 explicitly requires credential configuration and has authorized that scope.
 When changing related code, replace hardcoded credentials with environment

@@ -19,10 +19,12 @@ def parse_breakdown(path: Path) -> list[dict[str, object]]:
             continue
 
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) != 3:
+        if len(cells) not in (3, 5, 8):
             continue
 
-        parent_raw, children_raw, acceptance = cells
+        target = cells[:3] if len(cells) == 8 else []
+        values = cells[3:] if target else cells
+        parent_raw, children_raw, acceptance = values[:3]
         if not re.match(r"^\d+\.\s*", parent_raw):
             continue
 
@@ -31,13 +33,21 @@ def parse_breakdown(path: Path) -> list[dict[str, object]]:
             for child in children_raw.split("<br>")
             if child.strip()
         ]
-        rows.append(
-            {
-                "title": PARENT_PREFIX.sub("", parent_raw).strip(),
-                "acceptance": acceptance,
-                "subtasks": children,
-            }
-        )
+        row = {
+            "title": PARENT_PREFIX.sub("", parent_raw).strip(),
+            "acceptance": acceptance,
+            "subtasks": children,
+        }
+        if target:
+            for key, value in zip(("project_name", "category", "sprint_name"), target):
+                if value:
+                    row[key] = value
+        if len(values) == 5:
+            if values[3]:
+                row["product_manager"] = values[3]
+            if values[4]:
+                row["proposer"] = values[4]
+        rows.append(row)
 
     return rows
 

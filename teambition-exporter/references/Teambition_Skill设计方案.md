@@ -72,14 +72,14 @@
 ### 2.2 目录结构
 
 ```
-teambition/
+teambition-exporter/
 ├── SKILL.md                          # Skill 入口文件（必需）
 ├── scripts/
 │   └── teambition_mcp_server.py      # MCP Server 主程序
-├── references/
-│   ├── api_docs.md                   # API 接口详细文档（已有内容的精简版）
-│   └── project_config.md             # 项目配置参考（自定义字段映射等）
-└── teambition接口文档.md              # 原始API文档（保留作参考）
+└── references/
+    ├── Teambition_Skill使用指南.md   # 使用指南
+    ├── Teambition_Skill设计方案.md   # 设计方案
+    └── teambition接口文档.md          # 原始API文档（保留作参考）
 ```
 
 ### 2.3 Session 管理方案
@@ -346,7 +346,7 @@ async def add_involvers(task_id: str, user_ids: str, project_id: str) -> str:
 
 ```yaml
 ---
-name: teambition
+name: teambition-exporter
 description: >
   Teambition 私有化部署项目管理 MCP 工具。支持登录认证、查询项目列表、
   查询/创建/编辑/删除任务。适用于需要操作 Teambition 进行项目管理、
@@ -504,7 +504,7 @@ class ProjectConfigCache:
   "mcpServers": {
     "teambition": {
       "command": "python",
-      "args": ["/Users/caizhijian/ai/teambition/scripts/teambition_mcp_server.py"],
+      "args": ["<技能目录绝对路径>/scripts/teambition_mcp_server.py"],
       "env": {
         "TB_BASE_URL": "https://i2m.gdalpha.com:4431",
         "TB_ORG_ID": "5be50c1ebe825b60a7ad0894"
