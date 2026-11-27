@@ -25,5 +25,6 @@ build/
 tests/
 
 # Local config
-# .env
-#.env.local
+# Credentials and local machine configuration
+.env
+.env.local

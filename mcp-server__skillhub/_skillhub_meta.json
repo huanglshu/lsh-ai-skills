@@ -1,0 +1,15 @@
+{
+  "slug": "mcp-server",
+  "name": "MCP Server Creator",
+  "version": "1.0.0",
+  "installedAt": 1795792202829,
+  "source": "skillhub",
+  "namespace": "clawhub_chinakingkong",
+  "canonicalName": "@clawhub_chinakingkong/mcp-server",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\huang\\.workbuddy\\skills\\mcp-server__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png"
+}

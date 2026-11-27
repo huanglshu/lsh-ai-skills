@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import logging
+import os
 import re
+import sys
 import uuid
 from pathlib import Path
 from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
 from parse_interface_subtasks import parse_breakdown
 
@@ -17,6 +24,39 @@ REQUIRED_CONFIG = (
     "tasklist_id", "stage_id", "taskflowstatus_id",
     "requirement_scenario_id", "subtask_scenario_id", "executor_id",
 )
+
+
+def resolve_mcp_server_path(value: str | Path | None = None) -> Path:
+    """Resolve the Teambition MCP server script from an explicit or sibling skill."""
+    configured = str(value or os.getenv("TB_MCP_SKILL_DIR", "")).strip()
+    if configured:
+        candidate = Path(configured).expanduser()
+        if candidate.is_file():
+            return candidate.resolve()
+        return (candidate / "scripts" / "teambition_mcp_server.py").resolve()
+
+    return (
+        Path(__file__).resolve().parents[2]
+        / "teambition-mcp"
+        / "scripts"
+        / "teambition_mcp_server.py"
+    ).resolve()
+
+
+def load_mcp_server(value: str | Path | None = None) -> Any:
+    """Load the sibling MCP implementation without starting its stdio server."""
+    server_path = resolve_mcp_server_path(value)
+    if not server_path.is_file():
+        raise RuntimeError(
+            f"找不到 Teambition MCP 服务：{server_path}。"
+            "请设置 TB_MCP_SKILL_DIR 或 --mcp-skill-dir 指向 teambition-mcp 技能目录。"
+        )
+    spec = importlib.util.spec_from_file_location("teambition_mcp_server", server_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"无法加载 Teambition MCP 服务：{server_path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def normalize(value: object) -> str:
@@ -503,6 +543,10 @@ def main() -> int:
     parser.add_argument("--product-manager", help="明确指定产品经理；不传时使用项目默认规则")
     parser.add_argument("--title", action="append", default=[], help="要处理的需求标题，可多次指定")
     parser.add_argument("--apply", action="store_true", help="执行远程创建；默认只在本地预览")
+    parser.add_argument(
+        "--mcp-skill-dir",
+        help="teambition-mcp 技能目录或服务脚本路径；默认读取 TB_MCP_SKILL_DIR 或相邻目录",
+    )
     args = parser.parse_args()
     if args.project_id and (not args.config or args.category):
         parser.error("按项目 ID 创建时必须提供 --config，不能同时提供 --category")
@@ -550,7 +594,7 @@ def main() -> int:
     if not args.apply:
         return 0
     logging.disable(logging.CRITICAL)
-    import teambition_mcp_server as server
+    server = load_mcp_server(args.mcp_skill_dir)
     server._ensure_logged_in()
     client = server._get_client()
     headers = {"Content-Type": "application/json", "X-Tenant-Id": server.ORG_ID}

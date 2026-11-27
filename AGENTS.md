@@ -19,7 +19,8 @@ requires a shared change.
   `brand/`, `banner-design/`, `slides/`
 - Documents and conversion: `convert-to-pdf/`, `markdown-converter/`
 - OA integrations: `oa-data-dictionary-query/`, `weaver-oa-form-js-sdk/`
-- Work management and browser automation: `teambition-exporter/`, `playwright/`
+- Work management and browser automation: `teambition-mcp/`,
+  `teambition-importer/`, `playwright/`
 
 Most skills use the following optional resource layout:
 
@@ -149,10 +150,11 @@ Never print, copy, persist, or commit credentials, tokens, cookies, passwords,
 private keys, or local `.env` values. Do not include real secret values in
 examples, tests, logs, diffs, or agent summaries.
 
-The current repository has sensitive local configuration under `teambition-exporter/`.
-Treat `teambition-exporter/.env` and any credential-bearing test scripts as sensitive
-even when they are tracked by Git. Do not inspect their values unless the user
-explicitly requires credential configuration and has authorized that scope.
+The current repository has sensitive local configuration under `teambition-mcp/`.
+Treat `teambition-mcp/.env`, any legacy `teambition-importer/.env`, and
+credential-bearing test scripts as sensitive even when they are tracked by Git.
+Do not inspect their values unless the user explicitly requires credential
+configuration and has authorized that scope.
 When changing related code, replace hardcoded credentials with environment
 variables and use redacted examples.
 

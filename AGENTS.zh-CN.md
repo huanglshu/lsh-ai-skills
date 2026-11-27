@@ -20,7 +20,7 @@
   `brand/`、`banner-design/`、`slides/`
 - 文档与转换：`convert-to-pdf/`、`markdown-converter/`
 - OA 集成：`oa-data-dictionary-query/`、`weaver-oa-form-js-sdk/`
-- 工作管理与浏览器自动化：`teambition-exporter/`、`playwright/`
+- 工作管理与浏览器自动化：`teambition-mcp/`、`teambition-importer/`、`playwright/`
 
 多数技能采用以下可选资源结构：
 
@@ -136,10 +136,10 @@ node --check path/to/changed_script.cjs
 不得打印、复制、持久化或提交凭据、令牌、Cookie、密码、私钥或本地 `.env`
 值。不要在示例、测试、日志、差异或代理摘要中包含真实密钥值。
 
-当前仓库在 `teambition-exporter/` 下包含敏感本地配置。即使 `teambition-exporter/.env` 和包含
-凭据的测试脚本已被 Git 跟踪，也应将其视为敏感内容。除非用户明确要求配置
-凭据并授权该范围，否则不要检查其中的值。修改相关代码时，应将硬编码凭据
-替换为环境变量，并使用脱敏示例。
+当前仓库在 `teambition-mcp/` 下包含敏感本地配置。即使 `teambition-mcp/.env`、
+旧的 `teambition-importer/.env` 和包含凭据的测试脚本已被 Git 跟踪，也应将其
+视为敏感内容。除非用户明确要求配置凭据并授权该范围，否则不要检查其中的值。
+修改相关代码时，应将硬编码凭据替换为环境变量，并使用脱敏示例。
 
 不要在仓库范围内盲目运行 `git add`。暂存或提交前，检查文件列表是否存在
 本地配置、生成产物、缓存和敏感测试数据。
